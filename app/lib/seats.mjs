@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { AGENTS_DIR, BRAINS_DIR, ROSTER } from "./env.mjs";
 
-// Every seat lives in the skill's roster.json (the /newroaster skill adds to it). SEATS and
+// Every seat lives in the skill's roster.json (the /new-advisor skill adds to it). SEATS and
 // byKey are filled in place, so a seat added while the room is running shows up on the next
 // read without a restart.
 export const SEATS = [];

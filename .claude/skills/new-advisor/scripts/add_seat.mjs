@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Register a finished seat in the Boardroom roster (.claude/skills/boardroom/roster.json).
 //
-//   node .claude/skills/newroaster/scripts/add_seat.mjs --key naval --name "Naval Ravikant" --short Naval \
+//   node .claude/skills/new-advisor/scripts/add_seat.mjs --key naval --name "Naval Ravikant" --short Naval \
 //     --slug naval-ravikant --pillar "Leverage and wealth" --question "Does this build leverage you own?" \
 //     --dimension "Leverage and long-term wealth" [--color "#22b8a0"] [--default] [--swap <key>]
 //

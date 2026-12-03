@@ -1,6 +1,6 @@
 ---
 name: boardroom
-description: Use when a founder wants a hard business decision debated by a council of world-class operators, says "boardroom", "put this in the Boardroom", "founder council", "convene the council", "take this to the board", "what would Hormozi, Bezos, or Buffett say", "should I do X", or can't make up their mind on pricing, hiring, raising money, a new product, a partnership, a pivot, an event, or spending. A board of sub-agents, each built from one expert's public work (Bezos, Paul Graham, Hormozi, Gary Vaynerchuk, Dan Martell, Gino Wickman, and Buffett out of the box, plus any seat added with /newroaster), argue it over three rounds, then a Chair returns a scored verdict, the reasoning, the dissent, and next steps. Also does a one-seat consult ("ask the Hormozi seat"). Not /roast (generic personas, idea validation).
+description: Use when a founder wants a hard business decision debated by a council of world-class operators, says "boardroom", "put this in the Boardroom", "founder council", "convene the council", "take this to the board", "what would Hormozi, Bezos, or Buffett say", "should I do X", or can't make up their mind on pricing, hiring, raising money, a new product, a partnership, a pivot, an event, or spending. A board of sub-agents, each built from one expert's public work (Bezos, Paul Graham, Hormozi, Gary Vaynerchuk, Dan Martell, Gino Wickman, and Buffett out of the box, plus any seat added with /new-advisor), argue it over three rounds, then a Chair returns a scored verdict, the reasoning, the dissent, and next steps. Also does a one-seat consult ("ask the Hormozi seat").
 argument-hint: "[the decision] [--quick] [--all] [--seats hormozi,buffett,...] | ask <seat> [question] | board"
 ---
 
@@ -122,7 +122,7 @@ Quick mode skips this round when the Round 2 spread on the top option is 3 or le
 3. Edit `roster.json` in place: only the `"board"` and `"default"` fields. Keep the default board between one and nine seats, using keys that exist in `"seats"`. Never remove a seat from `"seats"` here; taking someone off the default board keeps them available for `--seats` and `ask`.
 4. Confirm the new board in one line. The room picks it up on its next page load.
 
-To add a brand new advisor, use `/newroaster`.
+To add a brand new advisor, use `/new-advisor`.
 
 ## Without sub-agents (Codex or a runtime that cannot spawn agents)
 
@@ -132,6 +132,6 @@ Run the same protocol sequentially yourself. For each seat, read `.claude/agents
 
 - `brains/<slug>/`: one brain per seat (`_hot.md`, `frameworks.md`, `principles.md`, `positions.md`, `voice.md`, `stories.md`, `books.md`, `sources.md`).
 - `scripts/check_quotes.py`: verifies every attributed quote in a session against the brains.
-- `roster.json`: every seat (key, name, pillar, the question it owns, scorecard dimension, color) and the default board. `/newroaster` adds seats; `/boardroom board` changes the board.
+- `roster.json`: every seat (key, name, pillar, the question it owns, scorecard dimension, color) and the default board. `/new-advisor` adds seats; `/boardroom board` changes the board.
 - Agents: `.claude/agents/council-<key>.md`, one per seat in the roster.
 - The room app: `app/` (start at the project `README.md`).

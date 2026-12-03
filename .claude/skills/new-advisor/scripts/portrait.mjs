@@ -5,11 +5,11 @@
 // the chosen bust give the talking frames (mouth open, mouth "oh", eyes closed).
 // build_portraits.py turns those into the room's aligned, keyed frames.
 //
-//   node .claude/skills/newroaster/scripts/portrait.mjs photo  <dir> <image url or file>
-//   node .claude/skills/newroaster/scripts/portrait.mjs base   <dir> "<who and what they wear>" [--n 2]
-//   node .claude/skills/newroaster/scripts/portrait.mjs pick   <dir> <candidate number>
-//   node .claude/skills/newroaster/scripts/portrait.mjs frames <dir>
-//   node .claude/skills/newroaster/scripts/portrait.mjs probe
+//   node .claude/skills/new-advisor/scripts/portrait.mjs photo  <dir> <image url or file>
+//   node .claude/skills/new-advisor/scripts/portrait.mjs base   <dir> "<who and what they wear>" [--n 2]
+//   node .claude/skills/new-advisor/scripts/portrait.mjs pick   <dir> <candidate number>
+//   node .claude/skills/new-advisor/scripts/portrait.mjs frames <dir>
+//   node .claude/skills/new-advisor/scripts/portrait.mjs probe
 //
 // <dir> is the seat's portrait folder, <build>/portrait/. It holds photo.jpg, cand1.png...,
 // base.png, open.png, mid.png, and blink.png. Needs KIE_AI_API_KEY (kie.ai) in the

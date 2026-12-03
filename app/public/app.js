@@ -51,13 +51,13 @@ const GUIDE = `
         <li><span><b>Full council:</b> 5 to 7 advisors, 3 rounds. For big calls that are hard to undo.</span></li>
         <li><span><b>Quick:</b> add <code>--quick</code> for 4 advisors and 2 rounds. Uses far less of your plan.</span></li>
         <li><span><b>Every council is saved.</b> Open Past sessions to replay one or download its PDF.</span></li>
-        <li><span><b>Add an advisor:</b> type <code>/newroaster</code> and a name. Change your default board with <code>/boardroom board</code>.</span></li>
+        <li><span><b>Add an advisor:</b> type <code>/new-advisor</code> and a name. Change your default board with <code>/boardroom board</code>.</span></li>
       </ul>
     </div>
   </div>`;
 
 const SHAPES = ["base", "open", "mid", "blink"];
-// A seat's cartoon frames live in /portraits/<key>-<shape>.webp (or .png, .jpg). A seat added with /newroaster
+// A seat's cartoon frames live in /portraits/<key>-<shape>.webp (or .png, .jpg). A seat added with /new-advisor
 // may have only a base frame, or none: missing frames fall back to the base frame, then to a
 // drawn bust in the seat's color whose mouth and eyes still move.
 const portrait = (key, shape = "base") => {

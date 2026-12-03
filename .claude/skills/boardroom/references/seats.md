@@ -12,7 +12,7 @@
 | Wickman | `council-wickman` | Operations and scaling | Can the business run this without the founder holding it together? | `brains/gino-wickman/` |
 | Buffett | `council-buffett` | Money and capital | What does it do to cash, risk, and long-term value? | `brains/warren-buffett/` |
 
-Brain paths are relative to `.claude/skills/boardroom/`. Seats added with `/newroaster` follow the same pattern: `council-<key>` and `brains/<slug>/`, listed in `roster.json`.
+Brain paths are relative to `.claude/skills/boardroom/`. Seats added with `/new-advisor` follow the same pattern: `council-<key>` and `brains/<slug>/`, listed in `roster.json`.
 
 ## Relevance weights
 
@@ -37,7 +37,7 @@ Every seat is at least 1. Exactly one or two seats get a 3.
 - Buffett (stay in your circle, avoid leverage) against Gary V (bet on the underpriced platform now).
 - Martell (buy back your time, hire early) against Graham and Buffett (stay small and frugal until it works).
 
-Seats added with `/newroaster` append their own tension lines here.
+Seats added with `/new-advisor` append their own tension lines here.
 
 On-call seats (in `roster.json`, off the default board; the Chair recommends them when the decision is in their lane):
 

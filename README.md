@@ -2,7 +2,7 @@
 
 ![The Boardroom](docs/room.jpg)
 
-Bring a hard business decision and a council of AI advisors argues it out, then hands you a scored verdict and a one-click PDF. Twelve advisors ship with it, each built from that person's public work: their letters, essays, talks, and videos. For each question, the Chair recommends who should sit on the council and you confirm. The council runs in Claude Code, and a small local web app shows them around a table talking it through. Want someone else at the table? Type `/newroaster` and a name, and Claude builds that advisor the same way.
+Bring a hard business decision and a council of AI advisors argues it out, then hands you a scored verdict and a one-click PDF. Twelve advisors ship with it, each built from that person's public work: their letters, essays, talks, and videos. For each question, the Chair recommends who should sit on the council and you confirm. The council runs in Claude Code, and a small local web app shows them around a table talking it through. Want someone else at the table? Type `/new-advisor` and a name, and Claude builds that advisor the same way.
 
 | Seat | Pillar | The question they own |
 |---|---|---|
@@ -32,13 +32,13 @@ Those seven are the **default board**. Five more advisors are on call, and the C
 ## Setup
 
 ```bash
-git clone https://github.com/nateherkai/boardroom.git
-cd boardroom
+git clone https://github.com/RubenIsraelofficial/boardroom-ai.git
+cd boardroom-ai
 ```
 
-Or open Claude Code anywhere and say: "Clone github.com/nateherkai/boardroom and start the room for me."
+Or open Claude Code anywhere and say: "Clone github.com/RubenIsraelofficial/boardroom-ai and start the room for me."
 
-## Run a roast
+## Run a session
 
 1. Start the room: `npm start`, then open http://localhost:4730. Leave it open.
 2. Open Claude Code in the same folder: `claude`
@@ -112,7 +112,7 @@ Skip the question on any run: `--seats hormozi,naval,buffett` seats exactly thos
 ## Add your own advisor
 
 ```
-/newroaster Morgan Housel
+/new-advisor Morgan Housel
 ```
 
 Claude builds a new seat the way the original seven were built:
@@ -136,7 +136,7 @@ A standard build is about 8 to 10 sub-agent runs, so it uses a real share of you
 
 You can build an advisor from public figures, living or historical, with a real body of public work, or from your own material (your posts, transcripts, notes) if you want yourself or a consenting mentor on the board. The raw sources stay on your machine; only the brain, which holds short quotes and paraphrase, is meant to be committed.
 
-**Their face in the room:** `/newroaster` also makes the new advisor's cartoon portrait, the same way the original seven were made. It finds a real photo of the person, turns it into the same 3D cartoon style (using one of the existing cartoons as the style reference), picks the closest likeness, and makes the talking frames (mouth open, mouth "oh", and a blink). This step needs a [kie.ai](https://kie.ai/api-key) key in `.env` (`KIE_AI_API_KEY=`, about 5 image jobs per advisor) and Python with `opencv-python` (Claude installs it if it's missing). Without a key the advisor still works and shows a placeholder face; add a key later and run `/newroaster portrait <name>`.
+**Their face in the room:** `/new-advisor` also makes the new advisor's cartoon portrait, the same way the original seven were made. It finds a real photo of the person, turns it into the same 3D cartoon style (using one of the existing cartoons as the style reference), picks the closest likeness, and makes the talking frames (mouth open, mouth "oh", and a blink). This step needs a [kie.ai](https://kie.ai/api-key) key in `.env` (`KIE_AI_API_KEY=`, about 5 image jobs per advisor) and Python with `opencv-python` (Claude installs it if it's missing). Without a key the advisor still works and shows a placeholder face; add a key later and run `/new-advisor portrait <name>`.
 
 YouTube transcripts and photos work best with [yt-dlp](https://github.com/yt-dlp/yt-dlp) installed, and PDFs need `pdftotext` ([Poppler](https://poppler.freedesktop.org)). Both are optional: without them, Claude falls back to YouTube's own captions and reads PDFs itself.
 
@@ -162,14 +162,14 @@ If you'd rather type a decision straight into the room, copy `.env.example` to `
 |---|---|
 | `.claude/skills/boardroom/` | The council skill: protocol, prompts, scoring, report template, and one brain per advisor |
 | `.claude/skills/boardroom/roster.json` | Every advisor, your default board, and how the board is picked |
-| `.claude/skills/newroaster/` | The `/newroaster` skill and its scripts: fetch sources, check quotes, register a seat |
+| `.claude/skills/new-advisor/` | The `/new-advisor` skill and its scripts: fetch sources, check quotes, register a seat |
 | `.claude/agents/` | One agent per advisor (`council-<name>.md`) |
 | `app/` | The room: a zero-dependency Node server, the web page, and the PDF builder |
 | `sessions/` | Your councils (kept out of git) and the three examples |
-| `build/` | Raw sources `/newroaster` fetched (kept out of git) |
+| `build/` | Raw sources `/new-advisor` fetched (kept out of git) |
 
 ## About the advisors
 
 These are simulations built from each person's public work, and so is any advisor you add. They are not the people, they don't speak for them, and none of them is affiliated with or endorses this project. A seat only quotes a person verbatim when the line is in its brain with a source, and `python .claude/skills/boardroom/scripts/check_quotes.py sessions/<session>` checks every quote in a council against the brains. Each brain's `sources.md` lists what it was built from.
 
-Built by AI Automation Society. The code is MIT licensed; see `LICENSE`. The PDF builder bundles [jsPDF](https://github.com/parallax/jsPDF) (MIT) and [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL Open Font License); their licenses sit next to them in `app/public/`.
+The code is MIT licensed; see `LICENSE`. The PDF builder bundles [jsPDF](https://github.com/parallax/jsPDF) (MIT) and [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL Open Font License); their licenses sit next to them in `app/public/`.

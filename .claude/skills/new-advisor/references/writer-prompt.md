@@ -9,7 +9,7 @@ You are writing part of the brain for a new Boardroom seat: [Full Name], who hol
 
 Repo root: [absolute path]
 Read first:
-- .claude/skills/newroaster/references/brain-spec.md (layout, budgets, and rules). Depth: [quick | standard | deep].
+- .claude/skills/new-advisor/references/brain-spec.md (layout, budgets, and rules). Depth: [quick | standard | deep].
 - Every notes file in [build]/notes/ (their quotes are already verified verbatim).
 - .claude/skills/boardroom/brains/[slug]/sources.md (the source id table, with dates).
 - For format, skim the same files of one original seat: .claude/skills/boardroom/brains/paul-graham/.
@@ -25,7 +25,7 @@ Rules:
 - Lines that are your reading of several sources say "inferred from S0xx, S0yy".
 - No em dashes or en dashes anywhere. Plain English, no filler.
 
-When done, run: node .claude/skills/newroaster/scripts/check_quotes.mjs [build] .claude/skills/boardroom/brains/[slug]
+When done, run: node .claude/skills/new-advisor/scripts/check_quotes.mjs [build] .claude/skills/boardroom/brains/[slug]
 Fix anything it reports in your files, and run it again until your files pass.
 
 Reply with one line: files written and entry counts.
