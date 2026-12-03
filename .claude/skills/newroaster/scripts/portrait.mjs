@@ -58,7 +58,7 @@ async function upload(file) {
   const mime = ext === "jpg" || ext === "jpeg" ? "image/jpeg" : `image/${ext}`;
   const r = await fetch(UPLOAD, {
     method: "POST", headers: H,
-    body: JSON.stringify({ base64Data: `data:${mime};base64,${fs.readFileSync(file).toString("base64")}`, uploadPath: "roast-room", fileName: path.basename(file) }),
+    body: JSON.stringify({ base64Data: `data:${mime};base64,${fs.readFileSync(file).toString("base64")}`, uploadPath: "boardroom", fileName: path.basename(file) }),
   });
   const j = await r.json();
   const url = j?.data?.downloadUrl || j?.data?.fileUrl || j?.data?.url;

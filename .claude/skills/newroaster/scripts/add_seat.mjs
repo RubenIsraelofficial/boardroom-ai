@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Register a finished seat in the Roast Room roster (.claude/skills/roast-room/roster.json).
+// Register a finished seat in the Boardroom roster (.claude/skills/boardroom/roster.json).
 //
 //   node .claude/skills/newroaster/scripts/add_seat.mjs --key naval --name "Naval Ravikant" --short Naval \
 //     --slug naval-ravikant --pillar "Leverage and wealth" --question "Does this build leverage you own?" \
@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
-const SKILL = path.join(ROOT, ".claude", "skills", "roast-room");
+const SKILL = path.join(ROOT, ".claude", "skills", "boardroom");
 const ROSTER = path.join(SKILL, "roster.json");
 const MAX_BOARD = 9;
 const BRAIN_FILES = ["_hot.md", "frameworks.md", "principles.md", "positions.md", "voice.md", "stories.md", "sources.md"];

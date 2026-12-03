@@ -1,8 +1,8 @@
-# Brain spec: one seat on the Roast Room council
+# Brain spec: one seat on the Boardroom council
 
 Every seat has the same brain layout, so the council agents differ only in content. The original seven follow this spec; new seats must too.
 
-Folder: `.claude/skills/roast-room/brains/<slug>/`
+Folder: `.claude/skills/boardroom/brains/<slug>/`
 
 ## Files
 

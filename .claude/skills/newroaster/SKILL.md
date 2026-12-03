@@ -1,17 +1,17 @@
 ---
 name: newroaster
-description: Use when someone wants to add a new advisor to the Roast Room, says "/newroaster", "add a roaster", "add a seat", "add [name] to the council", "build a seat for [name]", "I want [name] on my board", or wants their own advisor (themselves, a mentor, or any public figure) built from public work. Builds the seat the same way the original seven were built. It finds and fetches the person's public sources, extracts their frameworks, rules, positions, stories, and voice with parallel sub-agents, writes the brain, checks every quote is verbatim, writes the council agent, makes their cartoon portrait for the room from a real photo (the same style and talking frames as the original seven), and registers the seat in the roster (on the default board if asked). Also redoes a portrait ("/newroaster portrait <name>"). Not for running a council (that is /roast-room).
+description: Use when someone wants to add a new advisor to the Boardroom, says "/newroaster", "add a roaster", "add a seat", "add [name] to the council", "build a seat for [name]", "I want [name] on my board", or wants their own advisor (themselves, a mentor, or any public figure) built from public work. Builds the seat the same way the original seven were built. It finds and fetches the person's public sources, extracts their frameworks, rules, positions, stories, and voice with parallel sub-agents, writes the brain, checks every quote is verbatim, writes the council agent, makes their cartoon portrait for the room from a real photo (the same style and talking frames as the original seven), and registers the seat in the roster (on the default board if asked). Also redoes a portrait ("/newroaster portrait <name>"). Not for running a council (that is /boardroom).
 argument-hint: "[full name] [--quick | --deep] [--pillar \"...\"] [--default] | portrait <name>"
 ---
 
 ## What this does
 
-Adds one seat to the Roast Room. A seat is four things, and this skill makes all four:
+Adds one seat to the Boardroom. A seat is four things, and this skill makes all four:
 
-1. **A brain**: `.claude/skills/roast-room/brains/<slug>/`, eight files compiled from the person's public work, every quote verbatim with a source id.
+1. **A brain**: `.claude/skills/boardroom/brains/<slug>/`, eight files compiled from the person's public work, every quote verbatim with a source id.
 2. **An agent**: `.claude/agents/council-<key>.md`, the sub-agent that reasons and talks like them from that brain.
 3. **A portrait**: four cartoon frames in the room (`<key>-base`, `-open`, `-mid`, `-blink`), made from a real photo of the person in exactly the style of the original seven.
-4. **A roster entry**: one line in `.claude/skills/roast-room/roster.json`, so `/roast-room` and the room know the seat exists.
+4. **A roster entry**: one line in `.claude/skills/boardroom/roster.json`, so `/boardroom` and the room know the seat exists.
 
 The raw sources stay in a local build folder that git ignores. Only the brain ships.
 
@@ -89,10 +89,10 @@ Fix what it reports: correct a wrong source id, delete a quote it cannot find. N
 
 ## Step 5: Write the brain (reduce)
 
-Create `.claude/skills/roast-room/brains/<slug>/`. Write `sources.md` with the script:
+Create `.claude/skills/boardroom/brains/<slug>/`. Write `sources.md` with the script:
 
 ```bash
-node .claude/skills/newroaster/scripts/fetch.mjs <build> --sources-md .claude/skills/roast-room/brains/<slug>/sources.md --name "Full Name"
+node .claude/skills/newroaster/scripts/fetch.mjs <build> --sources-md .claude/skills/boardroom/brains/<slug>/sources.md --name "Full Name"
 ```
 
 Then spawn three writer agents in one message, in parallel (`general-purpose`, default model), with the prompt from `references/writer-prompt.md`. Each reads every notes file plus `references/brain-spec.md` and writes its files into the brain folder, following the spec's budgets and rules:
@@ -106,7 +106,7 @@ Tell each writer the seat's pillar and question, the build folder (so it can ope
 When they are back, write `_hot.md` yourself from the six finished files (the spec lists what goes in it, including "where this lens misfires"). Then check the whole brain:
 
 ```bash
-node .claude/skills/newroaster/scripts/check_quotes.mjs <build> .claude/skills/roast-room/brains/<slug>
+node .claude/skills/newroaster/scripts/check_quotes.mjs <build> .claude/skills/boardroom/brains/<slug>
 ```
 
 Fix until it passes: every quote verbatim, every id right. Read `_hot.md` once more as the agent will: it should tell you how this person decides, in their words, in under 800 words.
@@ -123,7 +123,7 @@ node .claude/skills/newroaster/scripts/add_seat.mjs --key <key> --name "<Full Na
 
 It refuses if the agent file or a brain file is missing. `--default` adds the seat to the default board; `--swap <key>` takes another seat off it in the same move. Then:
 
-- Add one or two "natural tension" lines for the new seat to `.claude/skills/roast-room/references/seats.md` (who they will clash with, and over what).
+- Add one or two "natural tension" lines for the new seat to `.claude/skills/boardroom/references/seats.md` (who they will clash with, and over what).
 
 ## Step 8: Portrait
 
@@ -142,7 +142,7 @@ Needs `KIE_AI_API_KEY` (kie.ai, about 5 image jobs a seat) in `.env`, Node, and 
 
 ## Step 9: Test the seat
 
-New agent files load when Claude Code starts, so test with the fallback the council itself uses: spawn `general-purpose` with `Read .claude/agents/council-<key>.md and follow it as your instructions for this whole task. Only read files; do not write anything.` followed by the single-seat consult prompt from `.claude/skills/roast-room/references/round-prompts.md`, on a short sample decision in the seat's pillar. Then check its answer:
+New agent files load when Claude Code starts, so test with the fallback the council itself uses: spawn `general-purpose` with `Read .claude/agents/council-<key>.md and follow it as your instructions for this whole task. Only read files; do not write anything.` followed by the single-seat consult prompt from `.claude/skills/boardroom/references/round-prompts.md`, on a short sample decision in the seat's pillar. Then check its answer:
 
 - It sounds like the person (compare with `voice.md`), speaks in the first person, and never claims to be them.
 - It names frameworks with source ids, and every quote passes `check_quotes.mjs` (save the answer to `<build>/test-consult.md` and run the checker on it).
@@ -156,7 +156,7 @@ Tell the user, in under 150 words:
 
 - Who was added, their pillar and question, and whether they are on the default board.
 - The brain: sources, words, years covered, and the files written.
-- How to use them now: `/roast-room ask <key> ...` for one answer, `/roast-room --seats <key>,buffett,... ...` to seat them, and `/roast-room board` to change the default board.
+- How to use them now: `/boardroom ask <key> ...` for one answer, `/boardroom --seats <key>,buffett,... ...` to seat them, and `/boardroom board` to change the default board.
 - One line: restart Claude Code (or open a new session) so the seat loads as its own agent type; until then the council uses the fallback automatically.
 - One line: their portrait is in the room (reload the page), or, when no kie.ai key was available, that it shows a placeholder until `/newroaster portrait <name>` runs.
 

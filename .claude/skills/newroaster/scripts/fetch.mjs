@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fetch public sources for a new Roast Room seat into its build folder, one markdown file per
+// Fetch public sources for a new Boardroom seat into its build folder, one markdown file per
 // source, and keep the source id table (S001, S002, ...) the brain cites.
 //
 //   node .claude/skills/newroaster/scripts/fetch.mjs <build dir> <url> [<url> ...]

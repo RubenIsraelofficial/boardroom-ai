@@ -1,4 +1,4 @@
-"""Turn a seat's portrait renders into the talking-head frames the Roast Room uses.
+"""Turn a seat's portrait renders into the talking-head frames the Boardroom uses.
 
 The same processing the original seven went through (OtherWorlds art/build_portraits.py in
 the source workspace): each edit (open, mid, blink) is aligned back onto the base with ORB
